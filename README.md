@@ -120,6 +120,7 @@ These are initial settings for the upcoming experiments, not tuned or validated 
 - [x] Classification model verification
 - [x] Masked language model verification
 - [x] Token length analysis
+- [x] BERT model principle and initial parameter report ([docs/bert_report.md](docs/bert_report.md))
 - [ ] Baseline BERT fine-tuning
 - [ ] Domain-adaptive pretraining
 - [ ] Cross-domain performance evaluation

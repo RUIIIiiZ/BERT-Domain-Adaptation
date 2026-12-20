@@ -34,16 +34,22 @@ BERT 是由 Devlin 等人（2019）提出的深度双向预训练语言表示模
 1. **多头自注意力机制（Multi-Head Self-Attention）**  
    输入序列隐状态矩阵经线性投影生成查询矩阵 $Q$、键矩阵 $K$ 和值矩阵 $V$，通过缩放点积注意力计算词与词之间的全局语义关联权重：
 
-   $$\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right)V$$
+   $$
+   \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right)V
+   $$
 
    其中 $d_k = d_{\text{model}} / H$ 为单个注意力头的维度（在 `bert-base` 中 $d_{\text{model}}=768, H=12, d_k=64$），除以 $\sqrt{d_k}$ 用于防止内积过大导致 Softmax 梯度消失。将 $H$ 个注意力头在不同子空间捕获的语法、修饰及情感依赖关系拼接后线性映射：
 
-   $$\text{MultiHead}(Q, K, V) = \text{Concat}(\text{head}_1, \dots, \text{head}_H)W^O$$
+   $$
+   \text{MultiHead}(Q, K, V) = \text{Concat}(\text{head}_1, \dots, \text{head}_H)W^O
+   $$
 
 2. **位置前馈神经网络（Position-wise Feed-Forward Network, FFN）**  
    对每个位置的表示独立施加两层线性变换与 **GELU**（Gaussian Error Linear Unit）非线性激活：
 
-   $$\text{FFN}(x) = \text{GELU}(xW_1 + b_1)W_2 + b_2$$
+   $$
+   \text{FFN}(x) = \text{GELU}(xW_1 + b_1)W_2 + b_2
+   $$
 
 ### 2.2 输入表征与 WordPiece 分词机制
 
@@ -51,7 +57,9 @@ BERT 采用 **WordPiece 子词分词算法**，将高频词保留为完整词元
 
 输入序列在送入编码器前，首先添加特殊功能标记，并通过三种嵌入向量逐元素相加后经 LayerNorm 与 Dropout 得到最终输入表示：
 
-$$E_{\text{input}} = E_{\text{token}} + E_{\text{segment}} + E_{\text{position}}$$
+$$
+E_{\text{input}} = E_{\text{token}} + E_{\text{segment}} + E_{\text{position}}
+$$
 
 - **Token Embeddings（词元嵌入）**：将每个 WordPiece Token ID 映射为 768 维稠密向量。
 - **Segment Embeddings（句子片段嵌入）**：区分句子 A 与句子 B（在本项目单段商品评论任务中，全部位置均属于同一片段 `Segment A`，即 `token_type_ids = 0`）。
@@ -73,7 +81,9 @@ BERT 原始预训练包含两个自监督任务：
    - **10%** 的概率保持原词元不变。  
    模型根据双向上下文隐状态 $h_i$ 经 MLM 预测头输出词表上的概率分布，最小化被掩码位置真实词元的交叉熵损失：
 
-   $$\mathcal{L}_{\text{MLM}} = -\frac{1}{|\mathcal{M}|}\sum_{i \in \mathcal{M}} \log P(x_i \mid \tilde{\mathbf{x}})$$
+   $$
+   \mathcal{L}_{\text{MLM}} = -\frac{1}{|\mathcal{M}|}\sum_{i \in \mathcal{M}} \log P(x_i \mid \tilde{\mathbf{x}})
+   $$
 
 2. **下一句预测（Next Sentence Prediction, NSP）**  
    判断两个句子在原文中是否连续。后续研究（如 RoBERTa 以及 Gururangan et al., 2020 *Don't Stop Pretraining*）已证明在领域继续预训练中省略 NSP、**仅使用纯 MLM 任务**效果更优且更稳定。
@@ -86,7 +96,9 @@ BERT 原始预训练包含两个自监督任务：
 
 在情感分类微调阶段，移除预训练的 MLM 头部，在 BERT 编码器顶层取序列首个位置 `[CLS]` 的最终隐藏向量 $h_{\text{[CLS]}} \in \mathbb{R}^{768}$，经 Dropout（默认概率 `0.1`）正则化后接入线性分类层 $W_{\text{cls}} \in \mathbb{R}^{2 \times 768}$：
 
-$$\mathbf{z} = W_{\text{cls}}\,\text{Dropout}(h_{\text{[CLS]}}) + \mathbf{b}_{\text{cls}}, \qquad \hat{\mathbf{y}} = \text{softmax}(\mathbf{z})$$
+$$
+\mathbf{z} = W_{\text{cls}}\,\text{Dropout}(h_{\text{[CLS]}}) + \mathbf{b}_{\text{cls}}, \qquad \hat{\mathbf{y}} = \text{softmax}(\mathbf{z})
+$$
 
 其中类别 `0` 代表负面评论（1~2 星），类别 `1` 代表正面评论（4~5 星）。训练时采用二分类交叉熵损失（Cross-Entropy Loss），以较小学习率对 **BERT 编码器全部层参数与顶部分类头** 进行联合微调。
 
@@ -146,8 +158,8 @@ models/bert-base-uncased/   （实验产出对应保存为 bert_books_model/ 等
 | 验证集大小 `validation_size` | `152` | 从 `books_train.csv`（共 1,526 条，正负各 763 条）中按约 **10%** 比例分层抽样 **152 条（正负各 76 条）** 作为开发验证集，剩余 **1,374 条（正负各 687 条）** 用于梯度更新，用于监控过拟合与挑选最优 Checkpoint |
 
 本项目对比两条核心实验路径：
-1. **Baseline（直接跨领域迁移）**：`bert-base-uncased` $\xrightarrow{\text{Books Train 微调}}$ 评估 `Books Test`（问题一）、`DVD Test` & `Electronics Test`（问题二）。
-2. **DAPT（领域自适应预训练 + 微调）**：`bert-base-uncased` $\xrightarrow{\text{DVD Unlabeled MLM 继续预训练}}$ 领域适应权重 $\xrightarrow{\text{Books Train 微调}}$ 评估 `DVD Test`、`Books Test`、`Electronics Test`（问题三）。
+1. **Baseline（直接跨领域迁移）**：`bert-base-uncased` → `Books Train` 有监督微调 → 评估 `Books Test`（问题一）、`DVD Test` 与 `Electronics Test`（问题二）。
+2. **DAPT（领域自适应预训练 + 微调）**：`bert-base-uncased` → `DVD Unlabeled` MLM 继续预训练 → 领域适应骨干权重 → `Books Train` 有监督微调 → 评估 `DVD Test`、`Books Test`、`Electronics Test`（问题三）。
 
 ### 4.2 分词与序列长度参数（基于实测 Token 分布论证）
 
@@ -178,7 +190,7 @@ models/bert-base-uncased/   （实验产出对应保存为 bert_books_model/ 等
 | :--- | :--- | :--- |
 | `num_labels` | `2` | 二分类情感极性：`0` = Negative（负面），`1` = Positive（正面） |
 | `batch_size` | `4` | 单步物理批大小设为 4，确保在普通笔记本显卡（如 4GB~8GB 显存）乃至 CPU 环境下均不会显存溢出 |
-| `gradient_accumulation_steps` | `4` | 每累计 4 个 mini-batch 的梯度后再执行一次参数更新，**等效批大小（Effective Batch Size）$= 4 \times 4 = 16$**，兼顾低显存占用与梯度估计稳定性（符合 BERT 官方推荐的 16/32 批大小） |
+| `gradient_accumulation_steps` | `4` | 每累计 4 个 mini-batch 的梯度后再执行一次参数更新，**等效批大小（Effective Batch Size）= 4 × 4 = 16**，兼顾低显存占用与梯度估计稳定性（符合 BERT 官方推荐的 16/32 批大小） |
 | `epochs` | `3` | 有效训练样本为 1,374 条，每轮约 86 个优化更新步，3 轮共约 **258 步**。Devlin et al. (2019) 推荐微调轮数为 2~4 轮；在小规模训练集上超过 4 轮极易对源领域 Books 过拟合，反而损害跨领域泛化性能 |
 | `learning_rate` | `2e-5` ($2 \times 10^{-5}$) | BERT 官方微调黄金学习率区间为 $\{2\text{e-}5, 3\text{e-}5, 5\text{e-}5\}$。选用偏保守的 **`2e-5`** 可避免在小样本上剧烈破坏预训练语义空间（抑制灾难性遗忘） |
 | `optimizer` | `AdamW` | 解耦权重衰减的自适应矩估计优化器，Transformer 微调标准配置 |
@@ -194,7 +206,7 @@ models/bert-base-uncased/   （实验产出对应保存为 bert_books_model/ 等
 | :--- | :--- | :--- |
 | `mlm_probability` | `0.15` | 遵循 BERT 原始论文标准设定，采用**动态掩码（Dynamic Masking）**在每个 Epoch 动态随机遮盖 15% 的 Token（80% `[MASK]`、10% 随机词、10% 不变），提高 1,400 条无标签语料的样本利用率 |
 | `batch_size` | `4` | MLM 头部需要在 `30,522` 维词表上计算 Softmax，单步显存消耗略高于二分类，保持物理批大小为 4 最稳妥 |
-| `gradient_accumulation_steps` | `4` | **等效批大小 $= 4 \times 4 = 16$**，每轮约 88 个更新步，3 轮共约 **264 步** |
+| `gradient_accumulation_steps` | `4` | **等效批大小 = 4 × 4 = 16**，每轮约 88 个更新步，3 轮共约 **264 步** |
 | `epochs` | `3` | 适度的继续预训练轮数使模型充分接触 DVD 领域高频词汇共现；轮数过多会导致对 1,400 条小语料记忆化并遗忘通用英语表示 |
 | `learning_rate` | `5e-5` ($5 \times 10^{-5}$) | 参考 Gururangan et al. (2020) DAPT 设定，MLM 预测头直接复用预训练权重（无随机初始化层冲击），采用略高于分类微调的 **`5e-5`** 有助于在有限步数内有效吸收目标领域分布特征 |
 | `optimizer` / `weight_decay` | `AdamW` / `0.01` | 与微调阶段保持一致的正则化优化器配置 |

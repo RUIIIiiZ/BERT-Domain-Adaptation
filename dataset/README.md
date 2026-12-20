@@ -86,4 +86,10 @@ python scripts/analyze_data.py
 | `dvd_test.csv` | 600 | 167.21 | 106.5 | 215.37 | 140.5 | 26.67% |
 | `electronics_test.csv` | 600 | 109.62 | 78.5 | 139.58 | 100.0 | 12.83% |
 
-完整统计表格与分布可视化图请参见 [`../outputs/reports/`](../outputs/reports/) 与 [`../outputs/figures/`](../outputs/figures/)。
+完整统计表格与分布可视化图请参见 [`../outputs/reports/`](../outputs/reports/) 与 [`../outputs/figures/`](../outputs/figures/)：
+
+![数据集样本分布](../outputs/figures/dataset_distribution.png)
+
+![有标签数据集正负样本分布](../outputs/figures/label_distribution.png)
+
+![各领域评论长度箱线图对比](../outputs/figures/domain_length_boxplot.png)

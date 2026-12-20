@@ -161,6 +161,10 @@ models/bert-base-uncased/   （实验产出对应保存为 bert_books_model/ 等
 | `DVD Test` | 600 | 215.37 | 140.5 | 495.6 | 79.83% | 52.17% | **26.67%** | 9.17% |
 | `Electronics Test` | 600 | 139.58 | 100.0 | 297.4 | 71.33% | 37.50% | **12.83%** | 2.83% |
 
+![BERT Token 长度累计分布曲线](../outputs/figures/token_length_cdf.png)
+
+![不同最大序列长度下的 Token 截断率对比](../outputs/figures/token_truncation_comparison.png)
+
 据此拟定分词器初始参数：
 - **`max_length = 256`，`truncation = true`**：
   - 若取 `128`，Books 与 DVD 数据集有超过 **52%~60%** 的评论被截断，大量关键情感转折丢失；

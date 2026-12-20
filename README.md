@@ -2,6 +2,8 @@
 
 Cross-Domain Sentiment Analysis and Domain Adaptation Based on BERT.
 
+[中文说明文档](README_zh.md) | [数据集清洗与分割说明](dataset/README.md) | [BERT 模型原理与初始参数报告](docs/bert_report.md)
+
 ## Overview
 
 This project investigates the cross-domain generalization capability of BERT for sentiment classification and evaluates domain-adaptive pretraining (DAPT) using unlabeled target-domain reviews.

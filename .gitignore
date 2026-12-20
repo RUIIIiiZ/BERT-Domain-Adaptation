@@ -29,4 +29,3 @@ outputs/logs/
 *.log
 .DS_Store
 Thumbs.db
-dataset/

@@ -1,0 +1,6 @@
+﻿dataset,domain,samples,mean_words,std_words,min_words,median_words,max_words,p90_words,p95_words,p99_words,mean_chars
+Books Train,Books,1526,166.05,176.08,1,109.00,2184,366.50,505.00,883.75,948.76
+Books Test,Books,400,195.25,251.88,4,117.50,3393,396.50,564.45,1127.58,1125.00
+DVD Unlabeled,DVD,1400,180.18,207.10,5,107.00,2063,411.10,572.15,994.04,1015.87
+DVD Test,DVD,600,167.21,178.47,9,106.50,1464,381.50,481.20,917.28,938.87
+Electronics Test,Electronics,600,109.62,103.32,6,78.50,743,227.20,316.80,544.07,592.50

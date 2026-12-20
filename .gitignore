@@ -1,0 +1,32 @@
+# Python cache
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+.env
+
+# Raw datasets
+data/raw/
+
+# Pretrained model weights
+models/
+
+# Training checkpoints
+checkpoints/
+outputs/checkpoints/
+outputs/logs/
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+dataset/

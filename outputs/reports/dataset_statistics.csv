@@ -1,0 +1,6 @@
+﻿dataset,total,positive,negative,unlabeled
+books_train.csv,1526,763.0,763.0,0
+books_test.csv,400,200.0,200.0,0
+dvd_unlabeled.csv,1400,,,1400
+dvd_test.csv,600,300.0,300.0,0
+electronics_test.csv,600,300.0,300.0,0

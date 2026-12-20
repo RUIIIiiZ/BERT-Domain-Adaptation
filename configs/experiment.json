@@ -1,0 +1,52 @@
+{
+    "seed": 42,
+    "model_name": "google-bert/bert-base-uncased",
+    "model_path": "models/bert-base-uncased",
+    "device": "auto",
+    "data": {
+        "source_domain": "books",
+        "target_domain": "dvd",
+        "external_domain": "electronics",
+        "books_train": "dataset/books_train.csv",
+        "books_test": "dataset/books_test.csv",
+        "dvd_unlabeled": "dataset/dvd_unlabeled.csv",
+        "dvd_test": "dataset/dvd_test.csv",
+        "electronics_test": "dataset/electronics_test.csv",
+        "validation_size": 152
+    },
+    "tokenizer": {
+        "max_length": 256,
+        "truncation": true,
+        "padding": "dynamic"
+    },
+    "fine_tuning": {
+        "num_labels": 2,
+        "batch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "epochs": 3,
+        "learning_rate": 0.00002,
+        "optimizer": "AdamW",
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "lr_scheduler": "linear"
+    },
+    "domain_adaptation": {
+        "batch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "epochs": 3,
+        "learning_rate": 0.00005,
+        "mlm_probability": 0.15,
+        "optimizer": "AdamW",
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "lr_scheduler": "linear"
+    },
+    "evaluation": {
+        "metrics": [
+            "accuracy",
+            "precision",
+            "recall",
+            "f1_macro"
+        ]
+    }
+}

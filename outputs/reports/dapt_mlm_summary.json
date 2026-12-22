@@ -1,0 +1,59 @@
+{
+  "stage": "DAPT_MLM",
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "seed": 42,
+  "base_model_path": "E:\\lmq_learn\\bert\\BERT-Domain-Adaptation\\models\\bert-base-uncased",
+  "saved_model_dir": "E:\\lmq_learn\\bert\\BERT-Domain-Adaptation\\models\\bert_dapt_dvd",
+  "saved_model_files": [
+    "config.json",
+    "model.safetensors",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "vocab.txt"
+  ],
+  "unlabeled_samples": 1400,
+  "skipped_unmasked_batches": 0,
+  "hyperparameters": {
+    "max_length": 256,
+    "padding": "dynamic",
+    "truncation": true,
+    "batch_size": 4,
+    "gradient_accumulation_steps": 4,
+    "epochs": 3,
+    "learning_rate": 5e-05,
+    "mlm_probability": 0.15,
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "lr_scheduler": "linear",
+    "effective_batch_size": 16,
+    "total_optimizer_steps": 264,
+    "warmup_steps": 26,
+    "max_grad_norm": 1.0
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "mlm_loss": 2.380727136724646,
+      "perplexity": 10.812762362728668,
+      "masked_tokens": 31079,
+      "epoch_seconds": 43.17863202095032
+    },
+    {
+      "epoch": 2,
+      "mlm_loss": 2.270965918973501,
+      "perplexity": 9.68875484786336,
+      "masked_tokens": 31028,
+      "epoch_seconds": 42.75983238220215
+    },
+    {
+      "epoch": 3,
+      "mlm_loss": 2.1995386849657397,
+      "perplexity": 9.020851085188383,
+      "masked_tokens": 30722,
+      "epoch_seconds": 43.422868728637695
+    }
+  ],
+  "total_training_seconds": 129.36
+}

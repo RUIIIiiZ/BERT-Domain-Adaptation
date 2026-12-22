@@ -1,0 +1,41 @@
+======================================================================
+Books Test (In-Domain, N=400)
+Loss: 0.2740 | Accuracy: 91.50% (Δ vs Books: +0.00 pp) | Macro-F1: 91.50% (Δ vs Books: +0.00 pp)
+Confusion Matrix [TN=180, FP=20, FN=14, TP=186]
+----------------------------------------------------------------------
+              precision    recall  f1-score   support
+
+Negative (0)     0.9278    0.9000    0.9137       200
+Positive (1)     0.9029    0.9300    0.9163       200
+
+    accuracy                         0.9150       400
+   macro avg     0.9154    0.9150    0.9150       400
+weighted avg     0.9154    0.9150    0.9150       400
+
+======================================================================
+DVD Test (Target Cross-Domain, N=600)
+Loss: 0.3745 | Accuracy: 88.00% (Δ vs Books: -3.50 pp) | Macro-F1: 88.00% (Δ vs Books: -3.50 pp)
+Confusion Matrix [TN=268, FP=32, FN=40, TP=260]
+----------------------------------------------------------------------
+              precision    recall  f1-score   support
+
+Negative (0)     0.8701    0.8933    0.8816       300
+Positive (1)     0.8904    0.8667    0.8784       300
+
+    accuracy                         0.8800       600
+   macro avg     0.8803    0.8800    0.8800       600
+weighted avg     0.8803    0.8800    0.8800       600
+
+======================================================================
+Electronics Test (External Cross-Domain, N=600)
+Loss: 0.4448 | Accuracy: 85.33% (Δ vs Books: -6.17 pp) | Macro-F1: 85.29% (Δ vs Books: -6.21 pp)
+Confusion Matrix [TN=273, FP=27, FN=61, TP=239]
+----------------------------------------------------------------------
+              precision    recall  f1-score   support
+
+Negative (0)     0.8174    0.9100    0.8612       300
+Positive (1)     0.8985    0.7967    0.8445       300
+
+    accuracy                         0.8533       600
+   macro avg     0.8579    0.8533    0.8529       600
+weighted avg     0.8579    0.8533    0.8529       600

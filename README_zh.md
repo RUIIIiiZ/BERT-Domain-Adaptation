@@ -2,7 +2,7 @@
 
 基于 BERT 的跨领域文本情感分析与领域适应研究。
 
-[English](README.md) | [数据集清洗与分割说明](dataset/README.md) | [BERT 模型原理与初始参数报告](docs/bert_report.md)
+[English](README.md) | [数据集清洗与分割说明](dataset/README.md) | [BERT 模型原理与初始参数报告](docs/bert_report.md) | [三阶段实验结果与分析报告](docs/experiment_results.md) | [实验复现详细步骤](docs/reproduction_guide.md)
 
 ## 项目概述
 
@@ -110,6 +110,43 @@ python scripts/analyze_tokens.py
 
 ![不同序列长度下的 Token 截断比例对比](outputs/figures/token_truncation_comparison.png)
 
+## 运行实验
+
+完成上述数据与预训练模型准备后，在仓库根目录依次执行三阶段主实验（默认读取 [configs/experiment.json](configs/experiment.json)）：
+
+```bash
+# 阶段一：源领域（Books）基线 BERT 微调
+python scripts/train_baseline.py
+
+# 阶段二：基线模型三领域跨领域统一测试评估
+python scripts/evaluate_model.py
+
+# 阶段三（1/3）：DVD 无标签语料 MLM 领域自适应继续预训练（DAPT）
+python scripts/train_dapt.py
+
+# 阶段三（2/3）：DAPT 骨干在 Books 上以完全相同超参数微调
+python scripts/train_baseline.py --model-path models/bert_dapt_dvd --output-model-dir models/bert_dapt_books_model --run-name dapt
+
+# 阶段三（3/3）：DAPT 模型三领域评估及 Baseline vs. DAPT 对比汇总
+python scripts/evaluate_model.py --model-path models/bert_dapt_books_model --run-name dapt
+python scripts/compare_results.py
+```
+
+## 实验结果汇总
+
+完整训练过程、混淆矩阵、统计报告与深度分析详见 [docs/experiment_results.md](docs/experiment_results.md)（运行环境：`RTX 4060 Laptop GPU`、`PyTorch 2.8.0+cu126`、`seed=42`）：
+
+| 测试集 | 评估类型 | Baseline Acc | DAPT Acc | Acc 变化 | Baseline Macro-F1 | DAPT Macro-F1 | F1 变化 |
+| :--- | :--- | ---: | ---: | :---: | ---: | ---: | :---: |
+| **Books Test** | 同领域 (N=400) | 91.50% | **92.75%** | +1.25 pp | 91.50% | **92.75%** | +1.25 pp |
+| **DVD Test** | 目标跨领域 (N=600) | **88.00%** | 85.67% | -2.33 pp | **88.00%** | 85.64% | -2.35 pp |
+| **Electronics Test** | 外部跨领域 (N=600) | **85.33%** | 84.00% | -1.33 pp | **85.29%** | 83.80% | -1.48 pp |
+
+- [Baseline vs. DAPT 对比汇总表](outputs/reports/baseline_vs_dapt_comparison.csv)
+- [Baseline 分类报告](outputs/reports/baseline_test_classification_reports.txt) | [DAPT 分类报告](outputs/reports/dapt_test_classification_reports.txt)
+
+![Baseline vs DAPT 三领域性能对比](outputs/figures/baseline_vs_dapt_comparison.png)
+
 ## 项目进度
 
 - [x] 原始数据集获取
@@ -121,6 +158,6 @@ python scripts/analyze_tokens.py
 - [x] 掩码语言模型（MLM）加载与前向验证
 - [x] Token 长度与截断比例分析
 - [x] BERT 模型原理与初始实验参数报告（[docs/bert_report.md](docs/bert_report.md)）
-- [ ] 基线 BERT 微调实验
-- [ ] 领域自适应继续预训练（DAPT）实验
-- [ ] 跨领域分类性能评估
+- [x] 基线 BERT 微调实验（[scripts/train_baseline.py](scripts/train_baseline.py)）
+- [x] 领域自适应继续预训练（DAPT）实验（[scripts/train_dapt.py](scripts/train_dapt.py)）
+- [x] 跨领域分类性能评估与对比分析（[docs/experiment_results.md](docs/experiment_results.md)）

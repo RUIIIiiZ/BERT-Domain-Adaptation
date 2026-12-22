@@ -1,0 +1,4 @@
+﻿dataset,domain,eval_type,samples,baseline_loss,dapt_loss,baseline_accuracy,dapt_accuracy,accuracy_gain_pp,baseline_f1_macro,dapt_f1_macro,f1_macro_gain_pp,baseline_precision,dapt_precision,baseline_recall,dapt_recall,baseline_fp,dapt_fp,baseline_fn,dapt_fn
+Books Test,Books,In-Domain,400,0.273994,0.232961,0.915000,0.927500,1.250000,0.914981,0.927500,1.251900,0.915374,0.927511,0.915000,0.927500,20,15,14,14
+DVD Test,DVD,Target Cross-Domain,600,0.374479,0.353491,0.880000,0.856667,-2.333300,0.879979,0.856437,-2.354200,0.880270,0.858964,0.880000,0.856667,32,31,40,55
+Electronics Test,Electronics,External Cross-Domain,600,0.444848,0.413844,0.853333,0.840000,-1.333300,0.852861,0.838040,-1.482100,0.857931,0.857293,0.853333,0.840000,27,15,61,81

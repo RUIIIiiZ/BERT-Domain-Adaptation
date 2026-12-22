@@ -1,0 +1,4 @@
+﻿run_name,dataset,domain,eval_type,samples,loss,accuracy,precision_macro,recall_macro,f1_macro,neg_f1,pos_f1,acc_delta_vs_books,f1_delta_vs_books,tn,fp,fn,tp
+baseline,Books Test,Books,In-Domain,400,0.273994,0.915000,0.915374,0.915000,0.914981,0.913706,0.916256,0.000000,0.000000,180,20,14,186
+baseline,DVD Test,DVD,Target Cross-Domain,600,0.374479,0.880000,0.880270,0.880000,0.879979,0.881579,0.878378,-0.035000,-0.035002,268,32,40,260
+baseline,Electronics Test,Electronics,External Cross-Domain,600,0.444848,0.853333,0.857931,0.853333,0.852861,0.861199,0.844523,-0.061667,-0.062120,273,27,61,239

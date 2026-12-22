@@ -1,0 +1,50 @@
+{
+  "run_name": "baseline",
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "seed": 42,
+  "base_model_path": "E:\\lmq_learn\\bert\\BERT-Domain-Adaptation\\models\\bert-base-uncased",
+  "saved_model_dir": "E:\\lmq_learn\\bert\\BERT-Domain-Adaptation\\models\\bert_books_model",
+  "saved_model_files": [
+    "config.json",
+    "model.safetensors",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "vocab.txt"
+  ],
+  "dataset_split": {
+    "train_samples": 1374,
+    "val_samples": 152,
+    "train_pos": 687,
+    "train_neg": 687,
+    "val_pos": 76,
+    "val_neg": 76
+  },
+  "hyperparameters": {
+    "max_length": 256,
+    "padding": "dynamic",
+    "truncation": true,
+    "num_labels": 2,
+    "batch_size": 4,
+    "gradient_accumulation_steps": 4,
+    "epochs": 3,
+    "learning_rate": 2e-05,
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "lr_scheduler": "linear",
+    "effective_batch_size": 16,
+    "total_optimizer_steps": 258,
+    "warmup_steps": 25,
+    "max_grad_norm": 1.0
+  },
+  "best_epoch": 3,
+  "best_validation": {
+    "val_loss": 0.379638,
+    "val_accuracy": 0.861842,
+    "val_precision": 0.861905,
+    "val_recall": 0.861842,
+    "val_f1_macro": 0.861836
+  },
+  "total_training_seconds": 129.83
+}

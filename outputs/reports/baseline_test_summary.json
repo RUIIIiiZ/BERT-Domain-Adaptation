@@ -1,0 +1,69 @@
+{
+  "run_name": "baseline",
+  "model_path": "E:\\lmq_learn\\bert\\BERT-Domain-Adaptation\\models\\bert_books_model",
+  "device": "cuda",
+  "max_length": 256,
+  "evaluation_seconds": 13.76,
+  "domains": {
+    "books": {
+      "dataset": "Books Test",
+      "eval_type": "In-Domain",
+      "samples": 400,
+      "loss": 0.273994,
+      "accuracy": 0.915,
+      "precision_macro": 0.915374,
+      "recall_macro": 0.915,
+      "f1_macro": 0.914981,
+      "neg_f1": 0.913706,
+      "pos_f1": 0.916256,
+      "acc_delta_vs_books": 0.0,
+      "f1_delta_vs_books": 0.0,
+      "confusion_matrix": {
+        "tn": 180,
+        "fp": 20,
+        "fn": 14,
+        "tp": 186
+      }
+    },
+    "dvd": {
+      "dataset": "DVD Test",
+      "eval_type": "Target Cross-Domain",
+      "samples": 600,
+      "loss": 0.374479,
+      "accuracy": 0.88,
+      "precision_macro": 0.88027,
+      "recall_macro": 0.88,
+      "f1_macro": 0.879979,
+      "neg_f1": 0.881579,
+      "pos_f1": 0.878378,
+      "acc_delta_vs_books": -0.035,
+      "f1_delta_vs_books": -0.035002,
+      "confusion_matrix": {
+        "tn": 268,
+        "fp": 32,
+        "fn": 40,
+        "tp": 260
+      }
+    },
+    "electronics": {
+      "dataset": "Electronics Test",
+      "eval_type": "External Cross-Domain",
+      "samples": 600,
+      "loss": 0.444848,
+      "accuracy": 0.853333,
+      "precision_macro": 0.857931,
+      "recall_macro": 0.853333,
+      "f1_macro": 0.852861,
+      "neg_f1": 0.861199,
+      "pos_f1": 0.844523,
+      "acc_delta_vs_books": -0.061667,
+      "f1_delta_vs_books": -0.06212,
+      "confusion_matrix": {
+        "tn": 273,
+        "fp": 27,
+        "fn": 61,
+        "tp": 239
+      }
+    }
+  }
+}
